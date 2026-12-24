@@ -19,7 +19,7 @@ if (messageForm) {
 
     const formData = new FormData(messageForm);
     const recipient = 'khalidturkimukhtar@gmail.com';
-    const subject = `KCA Creative enquiry from ${formData.get('name')}`;
+    const subject = `Software project enquiry from ${formData.get('name')}`;
     const body = [
       `Name: ${formData.get('name')}`,
       `Email: ${formData.get('email')}`,
