@@ -18,7 +18,7 @@ if (messageForm) {
     if (!messageForm.reportValidity()) return;
 
     const formData = new FormData(messageForm);
-    const recipient = 'khallonp0@gmail.com';
+    const recipient = 'khalidturkimukhtar@gmail.com';
     const subject = `KCA Creative enquiry from ${formData.get('name')}`;
     const body = [
       `Name: ${formData.get('name')}`,

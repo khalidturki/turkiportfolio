@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="none"/>
+  <text x="150" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="126" font-weight="700" letter-spacing="-12">
+    <tspan fill="#fac51a">K</tspan><tspan fill="#11110f">T</tspan>
+  </text>
+  <path d="M35 190h230" stroke="#fac51a" stroke-width="5"/>
+  <text x="150" y="235" text-anchor="middle" fill="#11110f" font-family="Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="1">KHALID TURKI</text>
+  <text x="150" y="270" text-anchor="middle" fill="#9a7609" font-family="Arial, sans-serif" font-size="20" letter-spacing="5">CREATIVE</text>
+</svg>
