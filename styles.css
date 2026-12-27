@@ -17,7 +17,7 @@ body{background:var(--paper);color:var(--black)}
 .hero-editorial .text-link{color:var(--black)}.hero-editorial .text-link span{color:var(--black)}
 .hero-editorial .hero-foot{bottom:-103px;color:#373327}.hero-editorial .hero-foot-line{background:rgba(17,17,15,.35)}.hero-editorial .scroll-mark{color:var(--black)}
 .hero-portrait{height:min(49vw,535px);min-height:410px;max-height:535px;align-self:center;position:relative;overflow:visible;background:#f4f0e5;border:1px solid rgba(17,17,15,.18);box-shadow:14px 14px 0 rgba(17,17,15,.12)}
-.hero-portrait>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 21%;mix-blend-mode:multiply;filter:contrast(1.04)}
+.portrait-slide>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 21%;mix-blend-mode:multiply;filter:contrast(1.04)}
 .portrait-overline,.portrait-caption{position:absolute;z-index:2;left:18px;font:9px var(--mono);letter-spacing:.13em;color:var(--black)}
 .portrait-overline{top:17px}.portrait-caption{bottom:16px}.portrait-caption b{padding:0 7px}
 .hero-brand-stamp{position:absolute;z-index:3;right:-30px;top:16%;width:112px;height:112px;padding:8px;background:var(--paper);border:1px solid var(--black);transform:rotate(7deg);box-shadow:4px 4px 0 var(--black)}
@@ -195,4 +195,17 @@ body{background:var(--paper);color:var(--black)}
 .nav .nav-cta[aria-current="location"]{background:var(--gold)}
 @media(max-width:620px){
   #services,#about,#contact,#message{scroll-margin-top:78px}
+}
+
+
+/* Reveal the portrait inside its frame when the homepage opens. */
+.portrait-stage{position:absolute;inset:0;overflow:hidden;background:#f4f0e5}
+.portrait-slide{position:relative;width:100%;height:100%;background:#f4f0e5}
+.portrait-ready .portrait-slide{animation:portrait-rise 900ms cubic-bezier(.22,1,.36,1) 100ms both}
+@keyframes portrait-rise{
+  from{transform:translateY(105%);opacity:.7}
+  to{transform:translateY(0);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .portrait-ready .portrait-slide{animation:none}
 }
