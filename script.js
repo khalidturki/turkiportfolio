@@ -151,3 +151,43 @@ if (messageForm) {
   window.addEventListener('blur', reset);
   configure();
 })();
+
+
+// Keep the navigation in sync with the section currently in view.
+(() => {
+  const nav = document.querySelector('.nav');
+  const sections = ['home', 'services', 'about', 'contact'].map(id => document.getElementById(id));
+  if (!nav || sections.some(section => !section)) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  let pending = false;
+  function update() {
+    pending = false;
+    let current = 'home';
+    const threshold = (document.querySelector('.site-header')?.offsetHeight || 82) + 32;
+    for (const section of sections.slice(1)) {
+      if (section.getBoundingClientRect().top <= threshold) current = section.id;
+    }
+    for (const link of links) {
+      const selected = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      nav.classList.remove('open');
+      document.querySelector('.menu-toggle')?.setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  update();
+})();
