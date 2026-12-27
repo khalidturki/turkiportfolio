@@ -35,7 +35,7 @@ if (messageForm) {
 
 // Move the pupils within the portrait toward the pointer.
 (() => {
-  const photo = document.querySelector('.hero-portrait > img');
+  const photo = document.querySelector('.portrait-slide > img');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!photo || !window.PointerEvent) return;
   const canvas = document.createElement('canvas');
@@ -190,4 +190,17 @@ if (messageForm) {
   window.addEventListener('resize', schedule);
   window.addEventListener('hashchange', schedule);
   update();
+})();
+
+
+// Start the entrance once the portrait has loaded.
+(() => {
+  const frame = document.querySelector('.hero-portrait');
+  const photo = frame?.querySelector('.portrait-slide > img');
+  if (!frame || !photo) return;
+  function reveal() {
+    if (photo.naturalWidth > 0) frame.classList.add('portrait-ready');
+  }
+  if (photo.complete) reveal();
+  else photo.addEventListener('load', reveal, { once: true });
 })();
