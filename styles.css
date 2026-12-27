@@ -186,3 +186,13 @@ body{background:var(--paper);color:var(--black)}
   .footer-brand .brand-wordmark{width:108px;height:64px}
   .contact-icon{font-size:19px}
 }
+
+
+/* One scrolling portfolio */
+.site-header{position:sticky;top:0;z-index:20}
+#services,#about,#contact,#message{scroll-margin-top:96px}
+.nav a[aria-current="location"]{color:var(--black)}
+.nav .nav-cta[aria-current="location"]{background:var(--gold)}
+@media(max-width:620px){
+  #services,#about,#contact,#message{scroll-margin-top:78px}
+}
